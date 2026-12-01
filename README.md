@@ -6,6 +6,8 @@ Plugins WordPress da loja [ledsone.com.br](https://ledsone.com.br). Cada pasta �
 |---|---|---|
 | `ledsone-redesign/` | LEDS ONE — Novo Visual | Visual da loja aplicado por cima do tema e do WooCommerce |
 | `ledsone-cupons/` | LEDS ONE — Cupons | Página de cupons ativos, botão fixo “Cupons” e aviso de cupom na primeira compra |
+| `ledsone-emails/` | LEDS ONE — E-mails | Visual dos e-mails que a loja envia aos clientes |
+| `ledsone-bonus-black-friday/` | LEDS ONE - Bônus Black Friday | Cupom de bonificação para pedidos com Módulos Chocolate nas quantidades da promoção |
 | `ledsone-log-emails/` | LEDS ONE — Log de E-mails | Registro de todos os e-mails enviados pelo site, com busca, filtros e lista de e-mails em cada pedido |
 
 ## Instalação
