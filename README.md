@@ -1,0 +1,13 @@
+# LEDS ONE — Plugins
+
+Plugins WordPress da loja [ledsone.com.br](https://ledsone.com.br). Cada pasta é um plugin independente.
+
+| Pasta | Plugin | O que faz |
+|---|---|---|
+| `ledsone-redesign/` | LEDS ONE — Novo Visual | Visual da loja aplicado por cima do tema e do WooCommerce |
+| `ledsone-cupons/` | LEDS ONE — Cupons | Página de cupons ativos, botão fixo “Cupons” e aviso de cupom na primeira compra |
+| `ledsone-log-emails/` | LEDS ONE — Log de E-mails | Registro de todos os e-mails enviados pelo site, com busca, filtros e lista de e-mails em cada pedido |
+
+## Instalação
+
+Compacte a pasta do plugin em `.zip` e envie em **Plugins › Adicionar plugin › Enviar plugin**, ou copie a pasta para `wp-content/plugins/`.
