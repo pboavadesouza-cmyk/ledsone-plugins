@@ -1,0 +1,104 @@
+/* Desenvolvido por Paulo Sergio */
+
+.lo24v-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	padding: 0.4em 0.75em;
+	border-radius: 999px;
+	background: linear-gradient(135deg, #ff7a00 0%, #e5281b 100%);
+	color: #fff;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	vertical-align: middle;
+	box-shadow: 0 0 0 0 rgba(229, 40, 27, 0.55);
+	animation: lo24v-pulse 1.6s ease-out infinite;
+}
+
+.lo24v-badge__icon {
+	font-size: 1.1em;
+	line-height: 1;
+}
+
+@keyframes lo24v-pulse {
+	0% {
+		transform: scale(1);
+		box-shadow: 0 0 0 0 rgba(229, 40, 27, 0.55);
+	}
+	50% {
+		transform: scale(1.06);
+		box-shadow: 0 0 0 9px rgba(229, 40, 27, 0);
+	}
+	100% {
+		transform: scale(1);
+		box-shadow: 0 0 0 0 rgba(229, 40, 27, 0);
+	}
+}
+
+.lo24v-single-holder {
+	display: none;
+}
+
+.lo24v-single-holder.is-ready {
+	display: block;
+}
+
+.lo24v-single-holder.is-ready.is-waiting {
+	display: none;
+}
+
+.lo24v-has-badge {
+	position: relative;
+}
+
+.lo24v-has-badge > .lo24v-single-holder {
+	position: absolute;
+	top: 14px;
+	left: 14px;
+	z-index: 9;
+	pointer-events: none;
+}
+
+.lo24v-has-sale > .lo24v-single-holder {
+	top: 60px;
+}
+
+.lo24v-single-holder--inline {
+	margin: 0 0 12px;
+}
+
+.lo24v-badge--single {
+	font-size: 15px;
+}
+
+.lo24v-badge--cart {
+	margin-left: 0.4em;
+	font-size: 11px;
+	padding: 0.35em 0.65em;
+}
+
+@media (max-width: 768px) {
+	.lo24v-badge--single {
+		font-size: 12px;
+	}
+
+	.lo24v-has-badge > .lo24v-single-holder {
+		top: 10px;
+		left: 10px;
+	}
+
+	.lo24v-has-sale > .lo24v-single-holder {
+		top: 50px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lo24v-badge {
+		animation: none;
+	}
+}
