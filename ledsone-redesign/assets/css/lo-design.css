@@ -775,3 +775,8 @@ html{scroll-behavior:smooth;scroll-padding-top:25px}
 .lo-category-hero nav{font-size:13px}}
 @media(prefers-reduced-motion:reduce){:where(.lo-scope) *,:where(.lo-scope) *:before,:where(.lo-scope) *:after{animation:none!important;transition:none!important}
 .lo-motion-section{opacity:1!important;translate:none!important}}
+@media(min-width:801px) and (max-width:1600px){.lo-nav{gap:14px}}
+@media(min-width:801px) and (max-width:1400px){.lo-nav{gap:11px}
+.lo-nav-sep{display:none}
+.lo-nav>a>svg,.lo-department-button>svg{width:21px;height:21px;margin-right:5px}}
+@media(min-width:801px) and (max-width:1250px){.lo-nav{flex-wrap:wrap;justify-content:center;column-gap:22px;row-gap:12px}}

@@ -147,6 +147,9 @@ function lo_rd_render_header() {
 			<?php foreach ( lo_rd_main_categories() as $cat ) : $link = lo_rd_cat_link( $cat['slug'] ); if ( ! $link ) { continue; } ?>
 				<a href="<?php echo esc_url( $link ); ?>"<?php echo $current_cat === $cat['slug'] ? ' aria-current="page"' : ''; ?>><?php echo lo_rd_icon( $cat['icon'] ); ?><span><?php echo esc_html( $cat['label'] ); ?></span></a><span class="lo-nav-sep" aria-hidden="true"></span>
 			<?php endforeach; ?>
+			<?php $perfis = lo_rd_cat_link( 'perfis-de-aluminio' ); if ( $perfis ) : ?>
+				<a href="<?php echo esc_url( $perfis ); ?>"<?php echo 'perfis-de-aluminio' === $current_cat ? ' aria-current="page"' : ''; ?>><?php echo lo_rd_icon( 'profile' ); ?><span>Perfis de alumínio</span></a><span class="lo-nav-sep" aria-hidden="true"></span>
+			<?php endif; ?>
 			<?php $inter = lo_rd_cat_link( 'interone' ); if ( $inter ) : ?>
 				<a href="<?php echo esc_url( $inter ); ?>"<?php echo 'interone' === $current_cat ? ' aria-current="page"' : ''; ?>><?php echo lo_rd_icon( 'chip' ); ?>Linha INTERONE <span class="lo-mini-tag">EXCLUSIVO</span></a><span class="lo-nav-sep" aria-hidden="true"></span>
 			<?php endif; ?>

@@ -125,6 +125,7 @@ function lo_rd_term_visual( $term ) {
 		'ferramenta' => 'tool',
 		'alicate'    => 'tool',
 		'borda'      => 'border',
+		'perfi'      => 'profile',
 		'isolante'   => 'tape',
 		'decorac'    => 'sparkle',
 		'natal'      => 'sparkle',
@@ -177,6 +178,7 @@ function lo_rd_svg_defs() {
 		<symbol id="lo-i-lock" viewBox="0 0 24 24"><path d="M6 11h12v10H6V11Zm3 0V8a3 3 0 0 1 6 0v3"/></symbol>
 		<symbol id="lo-i-card" viewBox="0 0 24 24"><path d="M3 6h18v12H3V6Zm0 4h18M7 15h4"/></symbol>
 		<symbol id="lo-i-tool" viewBox="0 0 24 24"><path d="M8.5 3 11 9.5M15.5 3 13 9.5M14 11.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM10.8 13.2 7 21m6.2-7.8L17 21"/></symbol>
+		<symbol id="lo-i-profile" viewBox="0 0 24 24"><path d="M3 9.5 7 6h14l-4 3.5H3Zm0 0V17h14V9.5m0 7.5 4-3.5V6M6.5 13.5h7"/></symbol>
 		<symbol id="lo-i-border" viewBox="0 0 24 24"><path d="M3 6h4v11h10V6h4M3 6v13h18V6"/></symbol>
 		<symbol id="lo-i-tape" viewBox="0 0 24 24"><path d="M12 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM12 18h9v-3"/></symbol>
 		<symbol id="lo-i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></symbol>
