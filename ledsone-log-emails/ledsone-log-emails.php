@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       LEDS ONE — Log de E-mails
- * Description:       Registra todos os e-mails enviados pelo site, com data, destinatário, assunto, situação do envio e o conteúdo completo. Mostra os e-mails de cada pedido na tela do pedido e apaga sozinho os registros com mais de 90 dias.
- * Version:           1.0.0
+ * Description:       Registra todos os e-mails enviados pelo site, com data, destinatário, assunto, situação do envio e o conteúdo completo. Mostra os e-mails de cada pedido na tela do pedido, apaga sozinho os registros com mais de 90 dias e apaga os registros de um cliente quando os dados pessoais dele são apagados.
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Paulo Sergio
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LO_ML_VER', '1.0.0' );
+define( 'LO_ML_VER', '1.0.1' );
 define( 'LO_ML_FILE', __FILE__ );
 define( 'LO_ML_DB', '1' );
 define( 'LO_ML_DIAS', 90 );
@@ -89,6 +89,88 @@ function lo_ml_limpar() {
 	$wpdb->query( $wpdb->prepare( "DELETE FROM {$tabela} WHERE criado_em < %s", $limite ) );
 }
 add_action( 'lo_ml_limpeza', 'lo_ml_limpar' );
+
+function lo_ml_enderecos( $texto ) {
+	preg_match_all( '/[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/i', (string) $texto, $achados );
+	return array_map( 'strtolower', $achados[0] );
+}
+
+function lo_ml_apagar_ids( $ids ) {
+	global $wpdb;
+	$ids = array_values( array_unique( array_filter( array_map( 'absint', (array) $ids ) ) ) );
+	if ( ! $ids ) {
+		return 0;
+	}
+	$tabela   = lo_ml_tabela();
+	$apagados = 0;
+	foreach ( array_chunk( $ids, 500 ) as $lote ) {
+		$marcas    = implode( ',', array_fill( 0, count( $lote ), '%d' ) );
+		$apagados += (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$tabela} WHERE id IN ({$marcas})", $lote ) );
+	}
+	return $apagados;
+}
+
+function lo_ml_apagar_do_pedido( $pedido_id ) {
+	global $wpdb;
+	$pedido_id = absint( $pedido_id );
+	if ( ! $pedido_id ) {
+		return 0;
+	}
+	$tabela = lo_ml_tabela();
+	return (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$tabela} WHERE pedido_id = %d", $pedido_id ) );
+}
+
+function lo_ml_apagar_do_email( $email ) {
+	global $wpdb;
+	$email = strtolower( sanitize_email( $email ) );
+	if ( '' === $email ) {
+		return 0;
+	}
+	$tabela = lo_ml_tabela();
+	$linhas = $wpdb->get_results( $wpdb->prepare( "SELECT id, destinatario FROM {$tabela} WHERE destinatario LIKE %s", '%' . $wpdb->esc_like( $email ) . '%' ) );
+	$ids    = array();
+	foreach ( (array) $linhas as $linha ) {
+		if ( in_array( $email, lo_ml_enderecos( $linha->destinatario ), true ) ) {
+			$ids[] = (int) $linha->id;
+		}
+	}
+	$apagados = lo_ml_apagar_ids( $ids );
+	if ( function_exists( 'wc_get_orders' ) ) {
+		$pedidos = wc_get_orders( array(
+			'billing_email' => $email,
+			'limit'         => -1,
+			'return'        => 'ids',
+		) );
+		foreach ( (array) $pedidos as $pedido_id ) {
+			$apagados += lo_ml_apagar_do_pedido( $pedido_id );
+		}
+	}
+	return $apagados;
+}
+
+function lo_ml_apagador( $email, $pagina = 1 ) {
+	$apagados = lo_ml_apagar_do_email( $email );
+	return array(
+		'items_removed'  => $apagados > 0,
+		'items_retained' => false,
+		'messages'       => array(),
+		'done'           => true,
+	);
+}
+
+add_filter( 'wp_privacy_personal_data_erasers', function ( $apagadores ) {
+	$apagadores['ledsone-log-emails'] = array(
+		'eraser_friendly_name' => 'Log de E-mails da LEDS ONE',
+		'callback'             => 'lo_ml_apagador',
+	);
+	return $apagadores;
+} );
+
+add_action( 'woocommerce_privacy_remove_order_personal_data', function ( $pedido ) {
+	if ( $pedido instanceof WC_Order ) {
+		lo_ml_apagar_do_pedido( $pedido->get_id() );
+	}
+} );
 
 function lo_ml_lista( $valor ) {
 	if ( ! is_array( $valor ) ) {
