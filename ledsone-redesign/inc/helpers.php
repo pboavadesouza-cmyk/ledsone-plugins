@@ -425,3 +425,14 @@ function lo_rd_limpar_cache() {
 		wp_cache_clear_cache();
 	}
 }
+
+add_action( 'shutdown', function () {
+	if ( ! function_exists( 'wp_cache_gc_cron' ) || ! defined( 'DISABLE_WP_CRON' ) || ! DISABLE_WP_CRON ) {
+		return;
+	}
+	if ( get_transient( 'lo_rd_cache_gc' ) ) {
+		return;
+	}
+	set_transient( 'lo_rd_cache_gc', 1, 10 * MINUTE_IN_SECONDS );
+	wp_cache_gc_cron();
+} );
