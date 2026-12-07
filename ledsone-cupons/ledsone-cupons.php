@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       LEDS ONE — Cupons
- * Description:       Página com todos os cupons ativos da loja, botão fixo de cupons em todas as páginas e aviso de cupom para quem faz a primeira compra. Fica visível só para administradores até ser publicado em WooCommerce › Cupons da loja.
- * Version:           1.0.1
+ * Description:       Página com todos os cupons ativos da loja e botão fixo de cupons em todas as páginas. Fica visível só para administradores até ser publicado em WooCommerce › Cupons da loja.
+ * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Paulo Sergio
@@ -14,18 +14,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LO_CP_VER', '1.0.1' );
+define( 'LO_CP_VER', '1.0.2' );
 define( 'LO_CP_FILE', __FILE__ );
 define( 'LO_CP_URL', plugin_dir_url( __FILE__ ) );
-define( 'LO_CP_COOKIE', 'lo_cp_cliente' );
 
 function lo_cp_defaults() {
 	return array(
 		'live'        => '0',
 		'botao'       => '1',
-		'balao'       => '1',
-		'balao_cupom' => 'INTERONE10',
-		'balao_texto' => 'Primeira compra? Use o cupom {cupom} e ganhe {desconto} de desconto.',
 		'primeira'    => 'INTERONE10',
 		'ocultos'     => '',
 	);
@@ -259,6 +255,9 @@ function lo_cp_sync_page() {
 
 function lo_cp_purge_cache() {
 	do_action( 'litespeed_purge_all' );
+	if ( function_exists( 'wp_cache_clear_cache' ) ) {
+		wp_cache_clear_cache();
+	}
 	if ( function_exists( 'wp_cache_flush' ) ) {
 		wp_cache_flush();
 	}
@@ -344,7 +343,7 @@ add_shortcode(
 		?>
 		<section class="lo-cp-wrap" aria-labelledby="lo-cp-title">
 			<?php if ( ! lo_cp_is_live() ) : ?>
-				<p class="lo-cp-preview">Prévia: só administradores veem esta página, o botão e o aviso de cupons.</p>
+				<p class="lo-cp-preview">Prévia: só administradores veem esta página e o botão de cupons.</p>
 			<?php endif; ?>
 			<header class="lo-cp-hero">
 				<span class="lo-cp-eyebrow"><?php echo lo_cp_icon_tag(); ?> Descontos LEDS ONE</span>
@@ -444,109 +443,24 @@ add_action(
 	30
 );
 
-function lo_cp_mark_buyer() {
-	if ( headers_sent() ) {
-		return;
-	}
-	wc_setcookie( LO_CP_COOKIE, '1', time() + 5 * YEAR_IN_SECONDS, is_ssl(), false );
-}
-add_action( 'woocommerce_checkout_order_processed', 'lo_cp_mark_buyer' );
-add_action( 'woocommerce_store_api_checkout_order_processed', 'lo_cp_mark_buyer' );
-
-add_action(
-	'woocommerce_thankyou',
-	function () {
-		printf(
-			'<script>try{document.cookie=%1$s+"=1;path=/;max-age=157680000;SameSite=Lax";localStorage.setItem(%1$s,"1")}catch(e){}</script>',
-			wp_json_encode( LO_CP_COOKIE )
-		);
-	},
-	1
-);
-
-function lo_cp_user_has_orders( $user_id ) {
-	if ( ! $user_id ) {
-		return false;
-	}
-	if ( wc_get_customer_order_count( $user_id ) > 0 ) {
-		return true;
-	}
-	$user = get_userdata( $user_id );
-	if ( ! $user || ! $user->user_email ) {
-		return false;
-	}
-	$found = wc_get_orders(
-		array(
-			'billing_email' => $user->user_email,
-			'status'        => array( 'wc-processing', 'wc-completed', 'wc-on-hold' ),
-			'limit'         => 1,
-			'return'        => 'ids',
-		)
-	);
-	return ! empty( $found );
-}
-
-function lo_cp_tip_coupon() {
-	$opts = lo_cp_opts();
-	if ( '1' !== $opts['balao'] || '' === trim( $opts['balao_cupom'] ) ) {
-		return null;
-	}
-	$coupon = new WC_Coupon( wc_format_coupon_code( $opts['balao_cupom'] ) );
-	return lo_cp_coupon_is_open( $coupon ) ? $coupon : null;
-}
-
 add_action(
 	'wp_footer',
 	function () {
 		if ( ! lo_cp_can_see() || is_admin() ) {
 			return;
 		}
-		$opts = lo_cp_opts();
+		if ( '1' !== lo_cp_opts()['botao'] ) {
+			return;
+		}
 		if ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
 			return;
 		}
 		$on_page = lo_cp_page_id() && is_page( lo_cp_page_id() );
-		$tip     = lo_cp_tip_coupon();
-		if ( '1' !== $opts['botao'] && ! $tip ) {
-			return;
-		}
-		$code    = $tip ? strtoupper( $tip->get_code() ) : '';
-		$applied = false;
-		if ( $tip && function_exists( 'WC' ) && WC()->cart && ( is_cart() || is_checkout() ) ) {
-			$applied = WC()->cart->has_discount( $tip->get_code() );
-		}
-		$cfg = array(
-			'buyer'   => is_user_logged_in() && lo_cp_user_has_orders( get_current_user_id() ),
-			'applied' => $applied,
-			'force'   => current_user_can( 'manage_options' ) && isset( $_GET['lo_cp_balao'] ),
-			'cookie'  => LO_CP_COOKIE,
-		);
-		$text = '';
-		if ( $tip ) {
-			$text = esc_html( $opts['balao_texto'] );
-			$text = str_replace(
-				array( '{cupom}', '{desconto}' ),
-				array( '<b>' . esc_html( $code ) . '</b>', '<b>' . esc_html( lo_cp_discount_label( $tip ) ) . '</b>' ),
-				$text
-			);
-		}
 		?>
-		<div class="lo-cp-dock<?php echo '1' === $opts['botao'] ? '' : ' lo-cp-no-fab'; ?>" id="lo-cp-dock" data-cfg="<?php echo esc_attr( wp_json_encode( $cfg ) ); ?>">
-			<?php if ( '1' === $opts['botao'] ) : ?>
-				<a class="lo-cp-fab" href="<?php echo esc_url( lo_cp_page_url() ); ?>"<?php echo $on_page ? ' aria-current="page"' : ''; ?> aria-label="Ver cupons de desconto">
-					<?php echo lo_cp_icon_tag(); ?><span>Cupons</span>
-				</a>
-			<?php endif; ?>
-			<?php if ( $tip && ! $on_page ) : ?>
-				<div class="lo-cp-tip" id="lo-cp-tip" role="dialog" aria-label="Cupom de primeira compra" hidden>
-					<button type="button" class="lo-cp-tip-x" aria-label="Fechar aviso">&times;</button>
-					<p><?php echo wp_kses( $text, array( 'b' => array() ) ); ?></p>
-					<div class="lo-cp-tip-actions">
-						<button type="button" class="lo-cp-btn lo-cp-btn-solid lo-cp-btn-sm" data-lo-cp-copy="<?php echo esc_attr( $code ); ?>"><?php echo lo_cp_icon_copy(); ?><span>Copiar código</span></button>
-						<a href="<?php echo esc_url( lo_cp_page_url() ); ?>">Ver regras</a>
-					</div>
-				</div>
-			<?php endif; ?>
+		<div class="lo-cp-dock" id="lo-cp-dock">
+			<a class="lo-cp-fab" href="<?php echo esc_url( lo_cp_page_url() ); ?>"<?php echo $on_page ? ' aria-current="page"' : ''; ?> aria-label="Ver cupons de desconto">
+				<?php echo lo_cp_icon_tag(); ?><span>Cupons</span>
+			</a>
 		</div>
 		<?php
 	},
@@ -581,15 +495,9 @@ add_action(
 		$opts = array(
 			'live'        => ( isset( $in['live'] ) && '1' === $in['live'] ) ? '1' : '0',
 			'botao'       => empty( $in['botao'] ) ? '0' : '1',
-			'balao'       => empty( $in['balao'] ) ? '0' : '1',
-			'balao_cupom' => isset( $in['balao_cupom'] ) ? wc_format_coupon_code( $in['balao_cupom'] ) : '',
-			'balao_texto' => isset( $in['balao_texto'] ) ? sanitize_text_field( $in['balao_texto'] ) : '',
 			'primeira'    => isset( $in['primeira'] ) ? implode( ', ', array_map( 'strtoupper', lo_cp_codes( $in['primeira'] ) ) ) : '',
 			'ocultos'     => isset( $in['ocultos'] ) ? implode( ', ', array_map( 'strtoupper', lo_cp_codes( $in['ocultos'] ) ) ) : '',
 		);
-		if ( '' === $opts['balao_texto'] ) {
-			$opts['balao_texto'] = lo_cp_defaults()['balao_texto'];
-		}
 		update_option( 'lo_cp_opts', $opts );
 		lo_cp_sync_page();
 		if ( $opts !== $old ) {
@@ -629,36 +537,12 @@ function lo_cp_admin_page() {
 					<td>
 						<label><input type="radio" name="live" value="0" <?php checked( '0', $opts['live'] ); ?>> Só administradores (prévia)</label><br>
 						<label><input type="radio" name="live" value="1" <?php checked( '1', $opts['live'] ); ?>> Todos os clientes</label>
-						<p class="description">Na prévia, a página fica privada e o botão e o aviso aparecem só para administradores.</p>
+						<p class="description">Na prévia, a página fica privada e o botão aparece só para administradores.</p>
 					</td>
 				</tr>
 				<tr>
 					<th scope="row">Botão “Cupons”</th>
 					<td><label><input type="checkbox" name="botao" value="1" <?php checked( '1', $opts['botao'] ); ?>> Mostrar o botão fixo em todas as páginas</label></td>
-				</tr>
-				<tr>
-					<th scope="row">Aviso de primeira compra</th>
-					<td>
-						<label><input type="checkbox" name="balao" value="1" <?php checked( '1', $opts['balao'] ); ?>> Mostrar o balão para quem ainda não comprou</label>
-						<p class="description">Para ver o balão mesmo já tendo comprado, abra qualquer página com <code>?lo_cp_balao=1</code> no fim do endereço.</p>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="lo-cp-balao-cupom">Cupom do aviso</label></th>
-					<td>
-						<select id="lo-cp-balao-cupom" name="balao_cupom">
-							<?php foreach ( $all as $coupon ) : ?>
-								<option value="<?php echo esc_attr( strtoupper( $coupon->get_code() ) ); ?>" <?php selected( wc_strtolower( $opts['balao_cupom'] ), wc_strtolower( $coupon->get_code() ) ); ?>><?php echo esc_html( strtoupper( $coupon->get_code() ) . ' — ' . lo_cp_discount_label( $coupon ) ); ?></option>
-							<?php endforeach; ?>
-						</select>
-					</td>
-				</tr>
-				<tr>
-					<th scope="row"><label for="lo-cp-balao-texto">Texto do aviso</label></th>
-					<td>
-						<input id="lo-cp-balao-texto" class="large-text" type="text" name="balao_texto" value="<?php echo esc_attr( $opts['balao_texto'] ); ?>">
-						<p class="description"><code>{cupom}</code> vira o código e <code>{desconto}</code> vira o valor do desconto.</p>
-					</td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="lo-cp-primeira">Cupons de primeira compra</label></th>

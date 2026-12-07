@@ -8,15 +8,6 @@
 .lo-cp-fab[aria-current=page]{background:var(--cp-green)}
 .lo-cp-fab::after{content:'';position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:var(--cp-leaf);border:2px solid #fff;box-shadow:0 0 0 0 #9ee35daa;animation:lo-cp-ping 2.6s ease-out infinite}
 .lo-cp-fab{position:relative}
-.lo-cp-tip{order:1;position:relative;width:282px;max-width:calc(100vw - 44px);background:#fff;color:#16301f;border:1px solid #d7e9c6;border-radius:16px;padding:16px 16px 14px;box-shadow:0 18px 44px -12px #092b1e55;transform-origin:20px 100%;animation:lo-cp-pop .45s cubic-bezier(.2,.9,.3,1.3) both}
-.lo-cp-tip[hidden]{display:none}
-.lo-cp-tip::after{content:'';position:absolute;left:30px;bottom:-8px;width:14px;height:14px;background:#fff;border-right:1px solid #d7e9c6;border-bottom:1px solid #d7e9c6;transform:rotate(45deg)}
-.lo-cp-tip p{margin:0 22px 12px 0;font-size:14.5px;line-height:1.5;color:#16301f}
-.lo-cp-tip p b{color:var(--cp-green);font-weight:800}
-.lo-cp-tip-x{position:absolute;top:8px;right:8px;width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:#5b6b5f;font-size:20px;line-height:1;cursor:pointer;padding:0}
-.lo-cp-tip-x:hover,.lo-cp-tip-x:focus-visible{background:var(--cp-pale);color:var(--cp-forest)}
-.lo-cp-tip-actions{display:flex;align-items:center;gap:14px}
-.lo-cp-tip-actions a{font-size:14px;font-weight:700;color:var(--cp-green) !important;text-decoration:underline;text-underline-offset:3px}
 .lo-cp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-family:Manrope,'DM Sans',sans-serif;font-weight:800;font-size:14px;line-height:1;padding:13px 16px;cursor:pointer;text-decoration:none !important;transition:background .2s,color .2s,transform .2s,border-color .2s;white-space:nowrap}
 .lo-cp-btn svg{width:17px;height:17px;flex-shrink:0}
 .lo-cp-btn-solid{background:var(--cp-forest,#082c1e);color:#fff !important;border:1px solid var(--cp-forest,#082c1e)}
@@ -24,7 +15,6 @@
 .lo-cp-btn-solid:hover,.lo-cp-btn-solid:focus-visible{background:#0d3d29;transform:translateY(-1px)}
 .lo-cp-btn-ghost{background:#fff;color:#082c1e !important;border:1px solid #cfe2c0}
 .lo-cp-btn-ghost:hover,.lo-cp-btn-ghost:focus-visible{border-color:#2f7a2c;background:#f4faee}
-.lo-cp-btn-sm{padding:10px 13px;font-size:13.5px}
 .lo-cp-btn.is-done{background:#2f7a2c;border-color:#2f7a2c;color:#fff !important}
 .lo-cp-btn.is-done svg{color:#fff}
 .lo-cp-btn:focus-visible{outline:3px solid #9ee35d;outline-offset:2px}
@@ -61,11 +51,9 @@
 .lo-cp-empty p{margin:0 0 18px;color:#4d5f52}
 .lo-cp-foot{margin:22px 0 0;font-size:13.5px;color:#5b6b5f;line-height:1.55}
 @keyframes lo-cp-ping{0%{box-shadow:0 0 0 0 #9ee35daa}70%,100%{box-shadow:0 0 0 10px #9ee35d00}}
-@keyframes lo-cp-pop{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
 @media (max-width:800px){
 .lo-cp-dock{left:14px;bottom:16px}
 .lo-cp-fab{height:46px;padding:0 15px 0 12px;font-size:14px}
-.lo-cp-tip{width:260px}
 .lo-cp-wrap{margin:14px auto 40px}
 .lo-cp-hero{padding:26px 22px 28px;border-radius:16px}
 .lo-cp-hero::after{font-size:120px;right:12px;opacity:.6}
@@ -80,5 +68,5 @@
 .lo-cp-body{padding:20px 18px}
 .lo-cp-body>.lo-cp-btn-solid{align-self:stretch}
 }
-@media (prefers-reduced-motion:reduce){.lo-cp-fab::after,.lo-cp-tip{animation:none}.lo-cp-card,.lo-cp-fab,.lo-cp-btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.lo-cp-fab::after{animation:none}.lo-cp-card,.lo-cp-fab,.lo-cp-btn{transition:none}}
 @media print{.lo-cp-dock{display:none !important}}
