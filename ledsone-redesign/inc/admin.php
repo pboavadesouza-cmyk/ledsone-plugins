@@ -21,7 +21,7 @@ add_action( 'admin_post_lo_rd_toggle', function () {
 	$key    = $chaves[ $target ];
 	$live   = ( isset( $_POST['lo_rd_live'] ) && '1' === $_POST['lo_rd_live'] ) ? '1' : '0';
 	update_option( $key, $live, true );
-	do_action( 'litespeed_purge_all' );
+	lo_rd_limpar_cache();
 	wp_safe_redirect( admin_url( 'options-general.php?page=lo-redesign&updated=' . $target ) );
 	exit;
 } );
@@ -143,7 +143,7 @@ register_deactivation_hook( LO_RD_FILE, function () {
 	update_option( 'lo_rd_natal_live', '0', true );
 	update_option( 'lo_rd_aj_live', '0', true );
 	update_option( 'lo_rd_cep_live', '0', true );
-	do_action( 'litespeed_purge_all' );
+	lo_rd_limpar_cache();
 } );
 
 function lo_rd_etiqueta_origem( $order ) {

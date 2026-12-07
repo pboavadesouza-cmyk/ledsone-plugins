@@ -1459,6 +1459,9 @@ add_action( 'send_headers', function () {
 	if ( ! lo_rd_aj_live() && lo_rd_aj_teste() ) {
 		nocache_headers();
 		do_action( 'litespeed_control_set_nocache', 'lo_teste' );
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
 	}
 } );
 

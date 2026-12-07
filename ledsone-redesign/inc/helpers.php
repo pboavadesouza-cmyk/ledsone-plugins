@@ -418,3 +418,10 @@ function lo_rd_bonus_selo() {
 	$bonus = lo_rd_bonus();
 	return '<span class="lo-bonus-selo" title="' . esc_attr( sprintf( '%s un. = %s · %s un. = %s em bônus', lo_rd_bonus_qtd( $bonus['f1q'] ), lo_rd_bonus_valor( $bonus['f1v'] ), lo_rd_bonus_qtd( $bonus['f2q'] ), lo_rd_bonus_valor( $bonus['f2v'] ) ) ) . '"><i aria-hidden="true">🎁</i> Ganhe até <b>' . esc_html( lo_rd_bonus_valor( $bonus['f2v'] ) ) . '</b></span>';
 }
+
+function lo_rd_limpar_cache() {
+	do_action( 'litespeed_purge_all' );
+	if ( function_exists( 'wp_cache_clear_cache' ) ) {
+		wp_cache_clear_cache();
+	}
+}
