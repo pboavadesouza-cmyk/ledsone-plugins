@@ -15,7 +15,7 @@ add_action( 'admin_post_lo_rd_toggle', function () {
 		wp_die( esc_html__( 'Sem permissão.', 'ledsone-redesign' ), 403 );
 	}
 	check_admin_referer( 'lo_rd_toggle' );
-	$chaves = array( 'site' => 'lo_rd_live', 'pdp' => 'lo_rd_pdp_live', 'frete' => 'lo_rd_frete_live', 'natal' => 'lo_rd_natal_live', 'ajustes' => 'lo_rd_aj_live', 'cep' => 'lo_rd_cep_live' );
+	$chaves = array( 'site' => 'lo_rd_live', 'pdp' => 'lo_rd_pdp_live', 'frete' => 'lo_rd_frete_live', 'natal' => 'lo_rd_natal_live', 'ajustes' => 'lo_rd_aj_live', 'cep' => 'lo_rd_cep_live', 'perf' => 'lo_rd_perf_live' );
 	$target = isset( $_POST['lo_rd_target'] ) ? sanitize_key( wp_unslash( $_POST['lo_rd_target'] ) ) : 'site';
 	$target = isset( $chaves[ $target ] ) ? $target : 'site';
 	$key    = $chaves[ $target ];
@@ -36,10 +36,11 @@ function lo_rd_admin_page() {
 	$natal_live = '1' === get_option( 'lo_rd_natal_live', '0' );
 	$aj_live    = '1' === get_option( 'lo_rd_aj_live', '0' );
 	$cep_live   = '1' === get_option( 'lo_rd_cep_live', '0' );
+	$perf_live  = '1' === get_option( 'lo_rd_perf_live', '0' );
 	?>
 	<div class="wrap">
 		<h1>Novo visual LEDS ONE</h1>
-		<?php if ( isset( $_GET['updated'] ) ) : $alvo = sanitize_key( wp_unslash( $_GET['updated'] ) ); $nomes = array( 'site' => array( 'Novo visual: ', $live ), 'pdp' => array( 'Atualização da página de produto e dos textos: ', $pdp_live ), 'frete' => array( 'Barra de frete grátis e explicação da retirada: ', $frete_live ), 'natal' => array( 'Versão de Natal e Black Friday: ', $natal_live ), 'ajustes' => array( 'Ajustes do roteiro: ', $aj_live ), 'cep' => array( 'Verificação de CEP no finalizar pedido: ', $cep_live ) ); $n = isset( $nomes[ $alvo ] ) ? $nomes[ $alvo ] : $nomes['site']; ?>
+		<?php if ( isset( $_GET['updated'] ) ) : $alvo = sanitize_key( wp_unslash( $_GET['updated'] ) ); $nomes = array( 'site' => array( 'Novo visual: ', $live ), 'pdp' => array( 'Atualização da página de produto e dos textos: ', $pdp_live ), 'frete' => array( 'Barra de frete grátis e explicação da retirada: ', $frete_live ), 'natal' => array( 'Versão de Natal e Black Friday: ', $natal_live ), 'ajustes' => array( 'Ajustes do roteiro: ', $aj_live ), 'cep' => array( 'Verificação de CEP no finalizar pedido: ', $cep_live ), 'perf' => array( 'Carregamento mais leve: ', $perf_live ) ); $n = isset( $nomes[ $alvo ] ) ? $nomes[ $alvo ] : $nomes['site']; ?>
 			<div class="notice notice-success is-dismissible"><p><?php echo esc_html( $n[0] . ( $n[1] ? 'publicado para todos os visitantes.' : 'voltou para o modo prévia (só administradores veem).' ) ); ?></p></div>
 		<?php endif; ?>
 		<p><strong>Situação:</strong> <?php echo $live ? '🟢 Publicado — todos os visitantes veem o novo visual.' : '🟡 Prévia — só administradores logados veem o novo visual. Clientes veem o site atual.'; ?></p>
@@ -108,6 +109,18 @@ function lo_rd_admin_page() {
 			<input type="hidden" name="lo_rd_live" value="<?php echo $cep_live ? '0' : '1'; ?>">
 			<?php submit_button( $cep_live ? 'Voltar a verificação de CEP para prévia' : 'Publicar a verificação de CEP para todos', $cep_live ? 'secondary' : 'primary', 'submit-cep' ); ?>
 		</form>
+		<hr>
+		<h2>Carregamento mais leve</h2>
+		<p><strong>Situação:</strong> <?php echo $perf_live ? '🟢 Publicado — todos os visitantes recebem as páginas mais leves.' : '🟡 Prévia — só administradores logados recebem as páginas mais leves. Clientes recebem as páginas como antes.'; ?></p>
+		<p>Scripts e estilos de pagamento, retirada, frete, formulário de contato e Elementor deixam de ser carregados nas páginas que não usam esses recursos. Carrinho, finalizar pedido e minha conta continuam carregando tudo. O visual não muda.</p>
+		<p>Para comparar com o carregamento completo enquanto estiver logado, adicione <code>?lo_perf=0</code> ao endereço.</p>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<?php wp_nonce_field( 'lo_rd_toggle' ); ?>
+			<input type="hidden" name="action" value="lo_rd_toggle">
+			<input type="hidden" name="lo_rd_target" value="perf">
+			<input type="hidden" name="lo_rd_live" value="<?php echo $perf_live ? '0' : '1'; ?>">
+			<?php submit_button( $perf_live ? 'Voltar o carregamento mais leve para prévia' : 'Publicar o carregamento mais leve para todos', $perf_live ? 'secondary' : 'primary', 'submit-perf' ); ?>
+		</form>
 	</div>
 	<?php
 }
@@ -143,6 +156,7 @@ register_deactivation_hook( LO_RD_FILE, function () {
 	update_option( 'lo_rd_natal_live', '0', true );
 	update_option( 'lo_rd_aj_live', '0', true );
 	update_option( 'lo_rd_cep_live', '0', true );
+	update_option( 'lo_rd_perf_live', '0', true );
 	lo_rd_limpar_cache();
 } );
 
