@@ -23,7 +23,11 @@
 		}
 		t.classList.add('lo-visible');
 		clearTimeout(toastTimer);
-		toastTimer = setTimeout(function () { t.classList.remove('lo-visible'); }, 4000);
+		toastTimer = setTimeout(function () { t.classList.remove('lo-visible'); }, 2200);
+	}
+
+	if (window.martfuryData) {
+		delete window.martfuryData.added_to_cart_notice;
 	}
 
 	if (window.jQuery) {
