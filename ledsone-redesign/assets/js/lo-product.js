@@ -1,7 +1,3 @@
-/**
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
- */
 (function ($) {
 	'use strict';
 	if (!$ || !document.body.classList.contains('lo-pdp')) return;

@@ -2,19 +2,15 @@
 /**
  * Plugin Name:       LEDS ONE — Log de E-mails
  * Description:       Registra todos os e-mails enviados pelo site, com data, destinatário, assunto, situação do envio e o conteúdo completo. Mostra os e-mails de cada pedido na tela do pedido, apaga sozinho os registros com mais de 90 dias e apaga os registros de um cliente quando os dados pessoais dele são apagados.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            Paulo Sergio
  * Text Domain:       ledsone-log-emails
- *
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LO_ML_VER', '1.0.1' );
+define( 'LO_ML_VER', '1.0.2' );
 define( 'LO_ML_FILE', __FILE__ );
 define( 'LO_ML_DB', '1' );
 define( 'LO_ML_DIAS', 90 );

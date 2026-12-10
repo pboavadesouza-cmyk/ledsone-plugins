@@ -1,9 +1,4 @@
 <?php
-/**
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
- */
-
 defined( 'ABSPATH' ) || exit;
 
 $lo_product_by_slug = function ( $slug ) {

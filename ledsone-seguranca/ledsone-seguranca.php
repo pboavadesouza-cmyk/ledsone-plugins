@@ -2,19 +2,15 @@
 /**
  * Plugin Name:       LEDS ONE — Segurança
  * Description:       Reforço de segurança da loja: bloqueia o XML-RPC, esconde os nomes de usuário na API, no sitemap e no oEmbed e envia os cabeçalhos de segurança em todas as páginas.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            Paulo Sergio
  * Text Domain:       ledsone-seguranca
- *
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LO_SG_VER', '1.0.0' );
+define( 'LO_SG_VER', '1.0.1' );
 define( 'LO_SG_HSTS', 31536000 );
 
 if ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) {

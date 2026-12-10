@@ -1,9 +1,4 @@
 <?php
-/**
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
- */
-
 defined( 'ABSPATH' ) || exit;
 
 function lo_rd_v2_active() {

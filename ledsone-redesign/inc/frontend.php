@@ -1,9 +1,4 @@
 <?php
-/**
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
- */
-
 defined( 'ABSPATH' ) || exit;
 
 add_filter( 'woocommerce_add_to_cart_fragments', function ( $fragments ) {
@@ -373,7 +368,6 @@ function lo_rd_render_footer() {
 		</div>
 		<div class="lo-footer-bottom">
 			<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> LEDS ONE. Todos os direitos reservados.</span>
-			<?php if ( lo_rd_aj_on() ) : ?><span class="lo-assinatura">Design e desenvolvimento por <a href="mailto:pboavadesouza@gmail.com">Paulo Sergio</a></span><?php endif; ?>
 			<span>Garantia de 90 dias · 5 anos nos módulos INTERONE · Troca em até 30 dias</span>
 			<a href="#" class="lo-back-top">Voltar ao topo ↑</a>
 		</div>
@@ -500,11 +494,6 @@ function lo_rd_render_contact_page() {
 </html>
 	<?php
 }
-
-add_action( 'wp_head', function () {
-	echo "\n<!-- Desenvolvido por Paulo Sergio - pboavadesouza@gmail.com -->\n";
-	echo '<meta name="author" content="Paulo Sergio">' . "\n";
-}, 1 );
 
 function lo_rd_frete_on() {
 	if ( ( is_admin() && ! wp_doing_ajax() ) || ! function_exists( 'WC' ) ) {
@@ -1607,8 +1596,6 @@ add_action( 'wp_footer', function () {
 	.lo-aj .lo-aj-enviando:after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:lo-aj-gira .7s linear infinite}
 	@keyframes lo-aj-gira{to{transform:rotate(360deg)}}
 	.lo-aj .lo-mini-bar img{height:46px!important;width:auto!important;max-width:none}
-	.lo-aj .lo-footer-bottom .lo-assinatura{opacity:.75;font-size:12.5px}
-	.lo-aj .lo-footer-bottom .lo-assinatura a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 	@media (max-width:700px){
 		.lo-aj .lo-whatsapp-widget{right:10px!important;bottom:10px!important}
 		.lo-aj .lo-whatsapp-button{width:46px!important;height:46px!important}

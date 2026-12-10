@@ -2,19 +2,15 @@
 /**
  * Plugin Name:       LEDS ONE — Cupons
  * Description:       Página com todos os cupons ativos da loja e botão fixo de cupons em todas as páginas. Fica visível só para administradores até ser publicado em WooCommerce › Cupons da loja.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            Paulo Sergio
  * Text Domain:       ledsone-cupons
- *
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LO_CP_VER', '1.0.2' );
+define( 'LO_CP_VER', '1.0.3' );
 define( 'LO_CP_FILE', __FILE__ );
 define( 'LO_CP_URL', plugin_dir_url( __FILE__ ) );
 

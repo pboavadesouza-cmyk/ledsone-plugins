@@ -1,9 +1,4 @@
 <?php
-/**
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
- */
-
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'admin_menu', function () {

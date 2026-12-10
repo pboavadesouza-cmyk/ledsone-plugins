@@ -1,7 +1,3 @@
-/**
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
- */
 (function () {
 	'use strict';
 	var $ = function (s, r) { return (r || document).querySelector(s); };

@@ -2,13 +2,9 @@
 /**
  * Plugin Name: LEDS ONE - Bônus Black Friday
  * Description: Gera e envia por e-mail um cupom exclusivo de bonificação para pedidos com Módulos Chocolate nas quantidades da promoção.
- * Version: 1.0.0
- * Author: Paulo Sergio
- * Author URI: mailto:pboavadesouza@gmail.com
+ * Version: 1.0.1
  * Requires Plugins: woocommerce
  * WC requires at least: 7.0
- *
- * Desenvolvido por Paulo Sergio
  */
 
 defined('ABSPATH') || exit;

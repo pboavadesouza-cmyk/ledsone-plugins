@@ -1,9 +1,4 @@
 <?php
-/**
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
- */
-
 defined( 'ABSPATH' ) || exit;
 
 $address  = $order->get_formatted_billing_address();

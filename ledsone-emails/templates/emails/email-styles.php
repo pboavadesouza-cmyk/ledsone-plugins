@@ -1,9 +1,4 @@
 <?php
-/**
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
- */
-
 defined( 'ABSPATH' ) || exit;
 ?>
 body, .lo-body {
@@ -356,23 +351,11 @@ h1.lo-title {
 	color: #9fb3a5;
 }
 
-.lo-sign {
-	width: 600px;
-	max-width: 600px;
-}
-
-.lo-credit {
-	padding: 40px 0 8px;
-	font-family: 'DM Sans', Arial, Helvetica, sans-serif;
-	font-size: 10px;
-	color: #66756b;
-}
-
 @media only screen and (max-width: 620px) {
 	.lo-outer {
 		padding: 0 !important;
 	}
-	.lo-card, .lo-sign {
+	.lo-card {
 		width: 100% !important;
 	}
 	.lo-card {
@@ -403,8 +386,5 @@ h1.lo-title {
 	.lo-item-img {
 		width: 64px !important;
 		padding-right: 12px !important;
-	}
-	.lo-credit {
-		padding: 32px 20px 24px !important;
 	}
 }

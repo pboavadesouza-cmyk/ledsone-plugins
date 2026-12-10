@@ -1,7 +1,3 @@
-/**
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
- */
 .lo-on, .lo-on input, .lo-on select, .lo-on textarea, .lo-on button { font-family: 'DM Sans', sans-serif; }
 .lo-on h1, .lo-on h2, .lo-on h3, .lo-on h4, .lo-on .product_title, .lo-on .woocommerce-loop-product__title { font-family: Manrope, sans-serif; letter-spacing: -.3px; }
 .lo-on { color: var(--ink); }

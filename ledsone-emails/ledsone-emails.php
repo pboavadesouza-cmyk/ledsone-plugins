@@ -2,19 +2,15 @@
 /**
  * Plugin Name:       LEDS ONE — E-mails
  * Description:       Novo visual dos e-mails da LEDS ONE. Fica em modo de teste (prévia do painel e endereços de teste) até ser ativado em Configurações › E-mails LEDS ONE.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            Paulo Sergio
  * Text Domain:       ledsone-emails
- *
- * Desenvolvido por Paulo Sergio
- * pboavadesouza@gmail.com
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LO_EM_VER', '1.0.0' );
+define( 'LO_EM_VER', '1.0.1' );
 define( 'LO_EM_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LO_EM_WA', '5544997607637' );
 define( 'LO_EM_WA_LABEL', '(44) 99760-7637' );

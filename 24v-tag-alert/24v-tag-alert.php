@@ -2,20 +2,16 @@
 /**
  * Plugin Name: 24V Tag Alert
  * Description: Selo pulsante "24 VOLTS" nos produtos 24V da LEDS ONE, na foto da página do produto, no carrinho e no checkout.
- * Version: 1.0.0
- * Author: Paulo Sergio
- * Author URI: mailto:pboavadesouza@gmail.com
+ * Version: 1.0.1
  * Requires Plugins: woocommerce
  * Text Domain: 24v-tag-alert
- *
- * Desenvolvido por Paulo Sergio
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LO24V_VERSION', '1.0.0' );
+define( 'LO24V_VERSION', '1.0.1' );
 define( 'LO24V_URL', plugin_dir_url( __FILE__ ) );
 define( 'LO24V_PATTERN', '/(?<![0-9a-z])24\s*v(?:olts?|dc)?(?![0-9a-z])/iu' );
 

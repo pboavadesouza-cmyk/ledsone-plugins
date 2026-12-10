@@ -1,4 +1,3 @@
-/* Desenvolvido por Paulo Sergio */
 (function () {
 	'use strict';
 
